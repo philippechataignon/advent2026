@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.parquet
+*.gpkg
+*.pdf
+*.xlsx
+*.gz
+*.zstd
+*.png
+*.md
+.positai
