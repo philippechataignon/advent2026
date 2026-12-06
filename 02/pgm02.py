@@ -2,34 +2,27 @@
 
 motif = "roygbv"
 
+# Compute elementary distance with a little trick
+def go(fr, to):
+    if to <= fr:
+        to += 6
+    return to - fr
+
+# Compute total distance
+def distance(code, etat = 0):
+    dist = 0
+    for c in code:
+        dist += go(etat, c)
+        etat = c
+    return dist
+
 with open("input.txt") as f:
 	pgm = f.readline()[:-1]
 
+# Put code in modulo 6, values from 0 to 5
 code = [motif.find(c) for c in pgm]
+print(distance(code))
 
-def go(fr, to):
-    l = [0] * 6
-    for d in range(1,7):
-        i = (fr + d) % 6
-        l[i] = d
-    return l[to]
-
-etat = 0
-dist = 0
-for c in code:
-    d = go(etat, c)
-    dist += d
-    etat = c
-print(dist)
-
-for i in range(len(code)):
-    w  = sorted([(x, go(etat, x)) for x in code[i:]], key=lambda x: -x[1])
-    code[i:] = [x[0] for x in w]
-
-etat = 0
-dist = 0
-for c in code:
-    d = go(etat, c)
-    dist += d
-    etat = c
-print(dist)
+# Sort code by distance
+code  = sorted(code, key = lambda x: -go(0, x))
+print(distance(code))
